@@ -1,0 +1,1197 @@
+{
+ "neuron": {
+  "FlxAlpha": {
+   "params": {
+    "V_rest": -70.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxIa_FlxAlpha",
+    "FlxIbInt_FlxAlpha",
+    "ExtIbInt_FlxAlpha",
+    "ExtIaInt_FlxAlpha",
+    "FlxRenshaw_FlxAlpha",
+    "FlxPNPre_FlxAlpha"
+   ],
+   "output_synapse": []
+  },
+  "FlxPn": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxIa_FlxPn",
+    "FlxIb_FlxPn"
+   ],
+   "output_synapse": []
+  },
+  "ExtAlpha": {
+   "params": {
+    "V_rest": -70.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtIa_ExtAlpha",
+    "ExtIbInt_ExtAlpha",
+    "FlxIbInt_ExtAlpha",
+    "FlxIaInt_ExtAlpha",
+    "ExtRenshaw_ExtAlpha",
+    "ExtPNPre_ExtAlpha"
+   ],
+   "output_synapse": []
+  },
+  "ExtPn": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtIa_ExtPn",
+    "ExtIb_ExtPn"
+   ],
+   "output_synapse": []
+  },
+  "FlxGammaDyn": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": []
+  },
+  "FlxGammaStat": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": []
+  },
+  "ExtGammaDyn": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": []
+  },
+  "ExtGammaStat": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": []
+  },
+  "FlxPotMuscle": {
+   "params": {
+    "V_rest": -60.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxAlpha_FlxPotMuscle"
+   ],
+   "output_synapse": []
+  },
+  "ExtPotMuscle": {
+   "params": {
+    "V_rest": -60.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtAlpha_ExtPotMuscle"
+   ],
+   "output_synapse": []
+  },
+  "FlxIbInt": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxIb_FlxIbInt",
+    "ExtIbInt_FlxIbInt"
+   ],
+   "output_synapse": []
+  },
+  "ExtIbInt": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtIb_ExtIbInt",
+    "FlxIbInt_ExtIbInt"
+   ],
+   "output_synapse": []
+  },
+  "FlxIaInt": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxIa_FlxIaInt",
+    "ExtIaInt_FlxIaInt"
+   ],
+   "output_synapse": []
+  },
+  "ExtIaInt": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtIa_ExtIaInt",
+    "FlxIaInt_ExtIaInt"
+   ],
+   "output_synapse": []
+  },
+  "FlxRenshaw": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxAlpha_FlxRenshaw",
+    "ExtRenshaw_FlxRenshaw"
+   ],
+   "output_synapse": []
+  },
+  "ExtRenshaw": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtAlpha_ExtRenshaw",
+    "FlxRenshaw_ExtRenshaw"
+   ],
+   "output_synapse": []
+  },
+  "FlxPNPre": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "FlxPn_FlxPNPre",
+    "ExtPn_FlxPNPre"
+   ],
+   "output_synapse": []
+  },
+  "ExtPNPre": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [
+    "ExtPn_ExtPNPre",
+    "FlxPn_ExtPNPre"
+   ],
+   "output_synapse": []
+  },
+  "FlxIa": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": [],
+   "status": "afferent"
+  },
+  "ExtIa": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": [],
+   "status": "afferent"
+  },
+  "FlxIb": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": [],
+   "status": "afferent"
+  },
+  "ExtIb": {
+   "params": {
+    "V_rest": -65.0,
+    "tau": 0.005,
+    "Rm": 1.0
+   },
+   "input_synapse": [],
+   "output_synapse": [],
+   "status": "afferent"
+  }
+ },
+ "synapse": {
+  "FlxAlpha_FlxPotMuscle": {
+   "neuron_pre": "FlxAlpha",
+   "neuron_post": "FlxPotMuscle",
+   "params": {
+    "g_max": 0.0,
+    "V_thr": -60.0,
+    "Veq": 0.0,
+    "V_sat": 0.0
+   }
+  },
+  "ExtAlpha_ExtPotMuscle": {
+   "neuron_pre": "ExtAlpha",
+   "neuron_post": "ExtPotMuscle",
+   "params": {
+    "g_max": 0.0,
+    "V_thr": -60.0,
+    "Veq": 0.0,
+    "V_sat": 0.0
+   }
+  },
+  "FlxIbInt_FlxAlpha": {
+   "neuron_pre": "FlxIbInt",
+   "neuron_post": "FlxAlpha",
+   "params": {
+    "g_max": 3.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtIbInt_ExtAlpha": {
+   "neuron_pre": "ExtIbInt",
+   "neuron_post": "ExtAlpha",
+   "params": {
+    "g_max": 3.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxIbInt_ExtIbInt": {
+   "neuron_pre": "FlxIbInt",
+   "neuron_post": "ExtIbInt",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtIbInt_FlxIbInt": {
+   "neuron_pre": "ExtIbInt",
+   "neuron_post": "FlxIbInt",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtIbInt_FlxAlpha": {
+   "neuron_pre": "ExtIbInt",
+   "neuron_post": "FlxAlpha",
+   "params": {
+    "g_max": 1.5,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxIbInt_ExtAlpha": {
+   "neuron_pre": "FlxIbInt",
+   "neuron_post": "ExtAlpha",
+   "params": {
+    "g_max": 1.5,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxIaInt_ExtIaInt": {
+   "neuron_pre": "FlxIaInt",
+   "neuron_post": "ExtIaInt",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtIaInt_FlxIaInt": {
+   "neuron_pre": "ExtIaInt",
+   "neuron_post": "FlxIaInt",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtIaInt_FlxAlpha": {
+   "neuron_pre": "ExtIaInt",
+   "neuron_post": "FlxAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxIaInt_ExtAlpha": {
+   "neuron_pre": "FlxIaInt",
+   "neuron_post": "ExtAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtAlpha_ExtRenshaw": {
+   "neuron_pre": "ExtAlpha",
+   "neuron_post": "ExtRenshaw",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxAlpha_FlxRenshaw": {
+   "neuron_pre": "FlxAlpha",
+   "neuron_post": "FlxRenshaw",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtRenshaw_FlxRenshaw": {
+   "neuron_pre": "ExtRenshaw",
+   "neuron_post": "FlxRenshaw",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxRenshaw_ExtRenshaw": {
+   "neuron_pre": "FlxRenshaw",
+   "neuron_post": "ExtRenshaw",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtRenshaw_ExtAlpha": {
+   "neuron_pre": "ExtRenshaw",
+   "neuron_post": "ExtAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxRenshaw_FlxAlpha": {
+   "neuron_pre": "FlxRenshaw",
+   "neuron_post": "FlxAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxPn_FlxPNPre": {
+   "neuron_pre": "FlxPn",
+   "neuron_post": "FlxPNPre",
+   "params": {
+    "g_max": 1.5,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtPn_ExtPNPre": {
+   "neuron_pre": "ExtPn",
+   "neuron_post": "ExtPNPre",
+   "params": {
+    "g_max": 1.5,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxPNPre_FlxAlpha": {
+   "neuron_pre": "FlxPNPre",
+   "neuron_post": "FlxAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtPNPre_ExtAlpha": {
+   "neuron_pre": "ExtPNPre",
+   "neuron_post": "ExtAlpha",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxPn_ExtPNPre": {
+   "neuron_pre": "FlxPn",
+   "neuron_post": "ExtPNPre",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "ExtPn_FlxPNPre": {
+   "neuron_pre": "ExtPn",
+   "neuron_post": "FlxPNPre",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -90.0
+   }
+  },
+  "FlxIa_FlxAlpha": {
+   "params": {
+    "Veq": 0.0,
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0
+   },
+   "neuron_pre": "FlxIa",
+   "neuron_post": "FlxAlpha"
+  },
+  "FlxIa_FlxPn": {
+   "params": {
+    "Veq": 0.0,
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0
+   },
+   "neuron_pre": "FlxIa",
+   "neuron_post": "FlxPn"
+  },
+  "FlxIa_FlxIaInt": {
+   "neuron_pre": "FlxIa",
+   "neuron_post": "FlxIaInt",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxIb_FlxIbInt": {
+   "neuron_pre": "FlxIb",
+   "neuron_post": "FlxIbInt",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "FlxIb_FlxPn": {
+   "neuron_pre": "FlxIb",
+   "neuron_post": "FlxPn",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtIa_ExtAlpha": {
+   "params": {
+    "Veq": 0.0,
+    "g_max": 4.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0
+   },
+   "neuron_pre": "ExtIa",
+   "neuron_post": "ExtAlpha"
+  },
+  "ExtIa_ExtPn": {
+   "params": {
+    "Veq": 0.0,
+    "g_max": 4.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0
+   },
+   "neuron_pre": "ExtIa",
+   "neuron_post": "ExtPn"
+  },
+  "ExtIa_ExtIaInt": {
+   "neuron_pre": "ExtIa",
+   "neuron_post": "ExtIaInt",
+   "params": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtIb_ExtIbInt": {
+   "neuron_pre": "ExtIb",
+   "neuron_post": "ExtIbInt",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  },
+  "ExtIb_ExtPn": {
+   "neuron_pre": "ExtIb",
+   "neuron_post": "ExtPn",
+   "params": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0
+   }
+  }
+ },
+ "spindle": {
+  "FlxSpindle": {
+   "Bag1": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.149,
+     "beta": 0.0605,
+     "beta_dyn": 0.2592,
+     "beta_stat": 0.0,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 100.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0289,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 50.0,
+     "freq_to_activation": 60.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   },
+   "Bag2": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.205,
+     "beta": 0.0822,
+     "beta_dyn": 0.0,
+     "beta_stat": -0.046,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 50.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0636,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 80.0,
+     "freq_to_activation": 90.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   },
+   "Chain": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.205,
+     "beta": 0.0822,
+     "beta_dyn": 0.0,
+     "beta_stat": -0.069,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 50.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0954,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 80.0,
+     "freq_to_activation": 90.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   }
+  },
+  "ExtSpindle": {
+   "Bag1": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.149,
+     "beta": 0.0605,
+     "beta_dyn": 0.2592,
+     "beta_stat": 0.0,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 100.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0289,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 100.0,
+     "freq_to_activation": 60.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   },
+   "Bag2": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.205,
+     "beta": 0.0822,
+     "beta_dyn": 0.0,
+     "beta_stat": -0.046,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 50.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0636,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 0.0,
+     "freq_to_activation": 60.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   },
+   "Chain": {
+    "params": {
+     "Ksr": 10.4649,
+     "Kpr": 0.15,
+     "tau": 0.0,
+     "beta": 0.0822,
+     "beta_dyn": 0.0,
+     "beta_stat": -0.069,
+     "L0pr": 0.76,
+     "L0sr": 0.04,
+     "Lnsr": 0.0423,
+     "G": 50.0,
+     "M": 0.0002,
+     "R": 0.46,
+     "F_gamma": 0.0954,
+     "C_shortening": 0.42,
+     "C_lengthening": 1.0,
+     "a": 0.3,
+     "gamma_freq": 0.0,
+     "freq_to_activation": 90.0,
+     "dt": 1e-05,
+     "p": 2.0
+    }
+   }
+  }
+ },
+ "muscle": {
+  "FlxMuscle": {
+   "params": {
+    "L": 0.33898,
+    "B": 1.0,
+    "Kpe": 100.0,
+    "Kse": 1000.0,
+    "max_active_tension": 400.0,
+    "steepness": 150.0,
+    "x_offset": -0.04,
+    "y_offset": -20,
+    "L_rest": 0.34,
+    "L_width": 0.12
+   },
+   "neuron_pre": "FlxPotMuscle"
+  },
+  "ExtMuscle": {
+   "params": {
+    "L": 0.2725,
+    "B": 1.0,
+    "Kpe": 100.0,
+    "Kse": 1000.0,
+    "max_active_tension": 300.0,
+    "steepness": 150.0,
+    "x_offset": -0.04,
+    "y_offset": -20,
+    "L_rest": 0.34,
+    "L_width": 0.12
+   },
+   "neuron_pre": "ExtPotMuscle"
+  }
+ },
+ "mechmodel": {},
+ "globals_parameters": {
+  "dt": 1e-05,
+  "masse_avant_bras": 1.7,
+  "L_avant_bras": 0.35,
+  "total_time": 10.0,
+  "I_set_t": 0.0,
+  "I_go_t": 5.0,
+  "S": 0.156,
+  "FlxSpindle_S": 0.156,
+  "ExtSpindle_S": 0.156,
+  "gamma_freq_scale": 4.0,
+  "gamma_freq_sat": 120.0,
+  "gamma_I50": 15.0,
+  "gamma_n": 2.0,
+  "Ib_inhibition_gain": 0.05,
+  "tau_aff_ib": 0.1,
+  "tau_aff_ia": 0.083,
+  "mecanique": "geometrique",
+  "inertie_avant_bras": 0.0694,
+  "tendon_a_biceps": 0.04,
+  "tendon_b_biceps": 0.025,
+  "tendon_a_triceps": 0.05,
+  "tendon_b_triceps": 0.012,
+  "levier_min": 0.01,
+  "friction_coeff": 0.01,
+  "friction_max_force": 1.0,
+  "friction_static_scale": 1.0,
+  "friction_arm": 0.01
+ },
+ "mechmodelglobals_parameters": {},
+ "muscles": {},
+ "descending_commands": {
+  "neuron": {
+   "FlxAlpha": {
+    "I_set_status": "adjustable",
+    "I_set": -10.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "FlxPn": {
+    "I_set_status": "adjustable",
+    "I_set": -10.0,
+    "I_go_status": "adjustable",
+    "I_go": 25.0
+   },
+   "ExtAlpha": {
+    "I_set_status": "adjustable",
+    "I_set": -10.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "ExtPn": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 5.0
+   },
+   "FlxGammaDyn": {
+    "I_set_status": "adjustable",
+    "I_set": 12.677,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "FlxGammaStat": {
+    "I_set_status": "adjustable",
+    "I_set": 21.213,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "ExtGammaDyn": {
+    "I_set_status": "adjustable",
+    "I_set": 33.541,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "ExtGammaStat": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "FlxPotMuscle": {
+    "I_set_status": "dont_touch",
+    "I_set": 0.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "ExtPotMuscle": {
+    "I_set_status": "dont_touch",
+    "I_set": 0.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "FlxIaInt": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "ExtIaInt": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "FlxRenshaw": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "ExtRenshaw": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "FlxPNPre": {
+    "I_set_status": "dont_touch",
+    "I_set": 0.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "ExtPNPre": {
+    "I_set_status": "dont_touch",
+    "I_set": 0.0,
+    "I_go_status": "dont_touch",
+    "I_go": 0.0
+   },
+   "FlxIbInt": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "ExtIbInt": {
+    "I_set_status": "adjustable",
+    "I_set": 0.0,
+    "I_go_status": "adjustable",
+    "I_go": 0.0
+   },
+   "FlxIa": {
+    "I_set": 0.0,
+    "I_set_status": "dont_touch",
+    "I_go": 0.0,
+    "I_go_status": "dont_touch"
+   },
+   "ExtIa": {
+    "I_set": 0.0,
+    "I_set_status": "dont_touch",
+    "I_go": 0.0,
+    "I_go_status": "dont_touch"
+   },
+   "FlxIb": {
+    "I_set": 0.0,
+    "I_set_status": "dont_touch",
+    "I_go": 0.0,
+    "I_go_status": "dont_touch"
+   },
+   "ExtIb": {
+    "I_set": 0.0,
+    "I_set_status": "dont_touch",
+    "I_go": 0.0,
+    "I_go_status": "dont_touch"
+   }
+  },
+  "synapse": {
+   "FlxIa_FlxAlpha": {
+    "g_max_status": "adjustable",
+    "g_max": 1.0
+   },
+   "FlxIa_FlxPn": {
+    "g_max_status": "adjustable",
+    "g_max": 1.0
+   },
+   "ExtIa_ExtAlpha": {
+    "g_max_status": "adjustable",
+    "g_max": 4.0
+   },
+   "ExtIa_ExtPn": {
+    "g_max_status": "adjustable",
+    "g_max": 4.0
+   },
+   "FlxPn_FlxPNPre": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "dont_touch"
+   },
+   "ExtPn_ExtPNPre": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "dont_touch"
+   },
+   "FlxPNPre_FlxAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtPNPre_ExtAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIb_FlxIbInt": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -50.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIb_ExtIbInt": {
+    "g_max": 2.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -50.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIb_FlxPn": {
+    "g_max": 0.1,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -50.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIb_ExtPn": {
+    "g_max": 0.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -50.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIbInt_FlxAlpha": {
+    "g_max": 3.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIbInt_ExtAlpha": {
+    "g_max": 3.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIbInt_FlxIbInt": {
+    "g_max": 2.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIbInt_FlxAlpha": {
+    "g_max": 1.5,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -40.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIbInt_ExtAlpha": {
+    "g_max": 1.5,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -40.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIa_FlxIaInt": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIa_ExtIaInt": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIaInt_ExtIaInt": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIaInt_FlxIaInt": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtIaInt_FlxAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIaInt_ExtAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtAlpha_ExtRenshaw": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxAlpha_FlxRenshaw": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": 0.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtRenshaw_FlxRenshaw": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxRenshaw_ExtRenshaw": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtRenshaw_ExtAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxRenshaw_FlxAlpha": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxPn_ExtPNPre": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "ExtPn_FlxPNPre": {
+    "g_max": 1.0,
+    "V_thr": -65.0,
+    "V_sat": -20.0,
+    "Veq": -70.0,
+    "g_max_status": "adjustable"
+   },
+   "FlxIbInt_ExtIbInt": {
+    "g_max": 2.0,
+    "V_thr": -30.0,
+    "V_sat": -10.0,
+    "Veq": -90.0,
+    "g_max_status": "adjustable"
+   }
+  },
+  "spindle": {
+   "FlxSpindle": {
+    "GammaDyn": {
+     "I_set_status": "adjustable",
+     "I_set": 12.677
+    },
+    "GammaStat": {
+     "I_set_status": "adjustable",
+     "I_set": 21.213
+    }
+   },
+   "ExtSpindle": {
+    "GammaDyn": {
+     "I_set_status": "adjustable",
+     "I_set": 33.541
+    },
+    "GammaStat": {
+     "I_set_status": "adjustable",
+     "I_set": 0.0
+    }
+   }
+  }
+ },
+ "golgi_tendon_organ": {
+  "description": "Mileusnic & Loeb 2006 (JNP 96:1789-1802), mod\u00e8le r\u00e9duit 1 site/g\u00e9n\u00e9rateur",
+  "params": {
+   "T_ref": 100.0,
+   "Ib_ref": 100.0,
+   "G": 44.2,
+   "B_col": 0.000147,
+   "a": 0.4,
+   "T_norm": 100.0,
+   "k_burst": 0.3,
+   "Ib_max": 250.0,
+   "tau_max": 0.5,
+   "lissage_dTdt": 500
+  }
+ }
+}

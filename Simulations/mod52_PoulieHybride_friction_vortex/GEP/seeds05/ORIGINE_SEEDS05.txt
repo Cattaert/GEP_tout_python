@@ -1,0 +1,9 @@
+ORIGINE DE LA GRAINE — seeds05 (3 déc 2026)
+================================================
+x0_poulhyb_base8DC.json : la graine base8DC (le plus petit mouvement des 10
+graines, 37,9° / 201,4°/s, err 0,021 à dt=200µs) — la même que seeds04.
+
+EMPLOI : le rGEP SPAN FIXE 1 (sans --span-table), 1000 ext, nb_per_iter=500
+(le double du run seeds03 span1 qui a couvert 18,5-114,7° en 70 min),
+le modèle friction_vortex, dt=10µs. Répertoire :
+rGEP_seeds05_span1_err1_1000ext_nb500

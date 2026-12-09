@@ -1,0 +1,4 @@
+seeds07 = les 10 graines base7-16DC (graines_10_mecanismes/x0_poulhyb_base{7..16}DC.json)
+  + les 42043 valides (err<1) du rGEP dt200us span5 500ext V2 (purge _model, f216934)
+  run: rGEP_dt200us_seeds05_span5_err1_500ext (250001 sims, 42043 valides = 16,8%)
+  etendue amplitudes 10,0-115,1 deg. Total seeds07 = 42052 graines.

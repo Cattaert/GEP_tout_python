@@ -1,0 +1,13 @@
+setup.py
+componentsfpga/Hillmodel.py
+componentsfpga/MileusnicSpindle.py
+componentsfpga/Neurons.py
+componentsfpga/Synapses.py
+componentsfpga/VHDL_types.py
+componentsfpga/__init__.py
+componentsfpga/operation_vhdl.py
+componentsfpga/type_conversion.py
+componentsfpga.egg-info/PKG-INFO
+componentsfpga.egg-info/SOURCES.txt
+componentsfpga.egg-info/dependency_links.txt
+componentsfpga.egg-info/top_level.txt

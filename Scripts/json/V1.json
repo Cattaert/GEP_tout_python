@@ -1,0 +1,356 @@
+{
+    "neuron": {
+        "FlxAlpha": {
+            "params": {
+                "V_rest": -70.0,
+                "tau": 0.005,
+                "Rm": 1.0
+            },
+            "input_synapse": [
+                "FlxPn_FlxAlpha",
+                "FlxSpindle_FlxAlpha"
+            ]
+        },
+        "FlxPn": {
+            "params": {
+                "V_rest": -65.0,
+                "tau": 0.005,
+                "Rm": 1.0
+            },
+            "input_synapse": [
+                "FlxSpindle_FlxPn"
+            ]
+        },
+        "ExtAlpha": {
+            "params": {
+                "V_rest": -70.0,
+                "tau": 0.005,
+                "Rm": 1.0
+            },
+            "input_synapse": [
+                "ExtPn_ExtAlpha",
+                "ExtSpindle_ExtAlpha"
+            ]
+        },
+        "ExtPn": {
+            "params": {
+                "V_rest": -65.0,
+                "tau": 0.005,
+                "Rm": 1.0
+            },
+            "input_synapse": [
+                "ExtSpindle_ExtPn"
+            ]
+        }
+    },
+    "synapse": {
+        "FlxSpindle_FlxAlpha": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 1.0,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "FlxSpindle",
+            "neuron_post": "FlxAlpha"
+        },
+        "FlxPn_FlxAlpha": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 3.0,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "FlxPn",
+            "neuron_post": "FlxAlpha"
+        },
+        "FlxSpindle_FlxPn": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 1.5,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "FlxSpindle",
+            "neuron_post": "FlxPn"
+        },
+        "ExtSpindle_ExtAlpha": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 4.0,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "ExtSpindle",
+            "neuron_post": "ExtAlpha"
+        },
+        "ExtSpindle_ExtPn": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 2.0,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "ExtSpindle",
+            "neuron_post": "ExtPn"
+        },
+        "ExtPn_ExtAlpha": {
+            "params": {
+                "Veq": 0.0,
+                "g_max": 2.0,
+                "V_thr": -65.0,
+                "V_sat": -20.0
+            },
+            "neuron_pre": "ExtPn",
+            "neuron_post": "ExtAlpha"
+        }
+    },
+    "spindle": {
+        "FlxSpindle": {
+            "Bag1": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.149,
+                    "beta": 0.0605,
+                    "beta_dyn": 0.2592,
+                    "beta_stat": 0.0,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0289,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 60.0,
+                    "freq_to_activation": 60.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            },
+            "Bag2": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.205,
+                    "beta": 0.0822,
+                    "beta_dyn": 0.0,
+                    "beta_stat": -0.046,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0636,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 80.0,
+                    "freq_to_activation": 90.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            },
+            "Chain": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.205,
+                    "beta": 0.0822,
+                    "beta_dyn": 0.0,
+                    "beta_stat": -0.069,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0954,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 80.0,
+                    "freq_to_activation": 90.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            }
+        },
+        "ExtSpindle": {
+            "Bag1": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.149,
+                    "beta": 0.0605,
+                    "beta_dyn": 0.2592,
+                    "beta_stat": 0.0,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0289,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 90.0,
+                    "freq_to_activation": 60.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            },
+            "Bag2": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.205,
+                    "beta": 0.0822,
+                    "beta_dyn": 0.0,
+                    "beta_stat": -0.046,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0636,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 50,
+                    "freq_to_activation": 60.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            },
+            "Chain": {
+                "params": {
+                    "Ksr": 10.4649,
+                    "Kpr": 0.15,
+                    "tau": 0.205,
+                    "beta": 0.0822,
+                    "beta_dyn": 0.0,
+                    "beta_stat": -0.069,
+                    "L0pr": 0.76,
+                    "L0sr": 0.04,
+                    "Lnsr": 0.0423,
+                    "G": 20.0,
+                    "M": 0.0002,
+                    "R": 0.46,
+                    "F_gamma": 0.0954,
+                    "C_shortening": 0.42,
+                    "C_lengthening": 1.0,
+                    "a": 0.3,
+                    "gamma_freq": 50,
+                    "freq_to_activation": 60.0,
+                    "dt": 0.0002,
+                    "p": 2.0
+                }
+            }
+        }
+    },
+    "muscle": {
+        "FlxMuscle": {
+            "params": {
+                "L": 0.33898,
+                "B": 1.0,
+                "Kpe": 100.0,
+                "Kse": 1000.0,
+                "max_active_tension": 400.0,
+                "steepness": 150.0,
+                "x_offset": -0.04,
+                "y_offset": -20,
+                "L_rest": 0.34,
+                "L_width": 0.12
+            },
+            "neuron_pre": "FlxAlpha"
+        },
+        "ExtMuscle": {
+            "params": {
+                "L": 0.2725,
+                "B": 1.0,
+                "Kpe": 100.0,
+                "Kse": 1000.0,
+                "max_active_tension": 300.0,
+                "steepness": 150.0,
+                "x_offset": -0.04,
+                "y_offset": -20,
+                "L_rest": 0.34,
+                "L_width": 0.12
+            },
+            "neuron_pre": "ExtAlpha"
+        }
+    },
+    "mechmodel": {},
+    "globals_parameters": {
+        "dt": 0.0002,
+        "masse_avant_bras": 1.6,
+        "L_avant_bras": 0.35,
+        "total_time": 10.0,
+        "I_set_t": 0.0,
+        "I_go_t": 5.0,
+        "S": 0.156,
+        "FlxSpindle_S": 0.156,
+        "ExtSpindle_S": 0.156
+    },
+    "mechmodelglobals_parameters": {},
+    "muscles": {},
+    "stimulations": {
+        "neuron": {
+            "FlxAlpha": {
+                "I_set": -10.0,
+                "I_go": 0.0
+            },
+            "FlxPn": {
+                "I_set": -15.0,
+                "I_go": 5.0
+            },
+            "ExtAlpha": {
+                "I_set": -0.0,
+                "I_go": 0.0
+            },
+            "ExtPn": {
+                "I_set": -5.0,
+                "I_go": 1.0
+            }
+        },
+        "synapse": {
+            "FlxSpindle_FlxAlpha": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 1.0
+            },
+            "FlxPn_FlxAlpha": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 3.0
+            },
+            "FlxSpindle_FlxPn": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 1.5
+            },
+            "ExtSpindle_ExtAlpha": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 4.0
+            },
+            "ExtSpindle_ExtPn": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 2.0
+            },
+            "ExtPn_ExtAlpha": {
+                "g_set": 0.0,
+                "g_go": 0.0,
+                "g_max": 2.0
+            }
+        }
+    }
+}

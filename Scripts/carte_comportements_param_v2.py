@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""carte_comportements.py — Construire la CARTE DES COMPORTEMENTS d'un rGEP
+(paramétrable : le fichier result.json en entrée — Daniel 26 nov).
+
+Usage Spyder :
+  import carte_comportements as cc
+  cc.main()                                        # le dialog de choix du json
+  cc.main(json_result=r"...\rgep_1000_span1_10mecanismes.json")
+  cc.main(json_result=r"...", out_png=r"...\carte.png", mode="densite")
+  # afficher=True par défaut : le PNG s'ouvre dans Photos (Windows), AUCUNE
+  # fenêtre matplotlib ni fenêtre Tk résiduelle (le fix 30 nov).
+
+Usage console :
+  python carte_comportements.py --json "...result.json" [--out "...png"]
+        [--mode scatter|densite|les2] [--err-thr 1.0] [--ampl-min 20]
+
+La carte : amplitude × vmax, la couleur = la durée (scatter) ou la densité
+(hist2d pour les familles denses qui s'empilent), + la meilleure graine
+marquée, + le titre complet (le nombre de valides, les gammes).
+"""
+import sys, os, json, argparse
+from datetime import datetime
+
+import numpy as np
+import matplotlib
+if os.name != "nt":                       # Windows: le backend interactif natif
+    matplotlib.use("Agg")                 # Linux/serveur: le savefig seul
+import matplotlib.pyplot as plt
+
+
+def charge_famille(json_result, err_thr=1.0, ampl_min=20.0):
+    """Charger le result.json et retourner (les valides, le nom du fichier)."""
+    d = json.load(open(json_result))
+    runs = d.get("all_runs", [])
+    valides = [r for r in runs
+               if r.get("err", 1e9) < err_thr
+               and r.get("bhv", {}).get("amplitude", 0) > ampl_min]
+    print(f"{os.path.basename(json_result)}: {len(runs)} runs, "
+          f"{len(valides)} valides (err<{err_thr}, ampl>{ampl_min})")
+    return valides, json_result
+
+
+def carte(valides, out_png=None, mode="les2", titre_source="", afficher=False):
+    """La carte: scatter (la couleur = la durée) et/ou densité (hist2d)."""
+    if not valides:
+        print("AUCUN comportement valide à cartographier.")
+        return None
+    amps = np.array([r["bhv"]["amplitude"] for r in valides])
+    vms = np.array([r["bhv"]["max_speed"] for r in valides])
+    durs = np.array([r["bhv"]["duration"] for r in valides])
+    errs = np.array([r["err"] for r in valides])
+
+    best = min(valides, key=lambda r: r["err"])
+    b_amp = best["bhv"]["amplitude"]
+    b_vmax = best["bhv"]["max_speed"]
+
+    if mode == "scatter":
+        fig, axes = plt.subplots(1, 1, figsize=(9, 6.5))
+        axes = [axes]
+    elif mode == "densite":
+        fig, axes = plt.subplots(1, 1, figsize=(9, 6.5))
+        axes = [axes]
+    else:   # les2
+        fig, axes = plt.subplots(1, 2, figsize=(15, 6.2))
+
+    sous_titre = (f"{len(valides)} comportements valides — "
+                  f"amplitudes {amps.min():.1f}–{amps.max():.1f}°, "
+                  f"vmax {vms.min():.0f}–{vms.max():.0f}°/s, "
+                  f"durées {durs.min():.2f}–{durs.max():.2f} s")
+    fig.suptitle((titre_source + "\n" if titre_source else "") + sous_titre,
+                 fontsize=10)
+
+    # le scatter: la couleur = la durée
+    if mode in ("scatter", "les2"):
+        ax = axes[0]
+        sc = ax.scatter(amps, vms, c=durs, cmap="viridis", s=22, alpha=0.7)
+        plt.colorbar(sc, ax=ax, label="durée (s)")
+        ax.plot(b_amp, b_vmax, "*", color="blue", markersize=16,
+                markeredgecolor="k", label=f"best err={best['err']:.4f}")
+        ax.legend(loc="upper right", fontsize=8)
+        ax.set_xlabel("Amplitude (°)"); ax.set_ylabel("vmax (°/s)")
+        ax.set_title("Amplitude × vmax, couleur = durée")
+        ax.grid(alpha=0.3)
+
+    # la densité: hist2d (pour les familles denses qui s'empilent)
+    if mode in ("densite", "les2"):
+        ax = axes[-1]
+        # le fond GRIS (fix Daniel 30 nov : le 'hot' sur fond noir rendait les
+        # zones vides illisibles) : la colormap 'hot' tronquée à 0,8 (le blanc
+        # exclu) + le set_bad gris pour les cellules vides -> toutes les
+        # couleurs de hot restent visibles sur le gris
+        _cmap = matplotlib.colormaps["hot"].copy()
+        _cmap.set_bad(color="0.25")            # les cellules vides = gris clair
+        h = ax.hist2d(amps, vms, bins=[30, 30], cmap=_cmap, cmin=1)
+        # cmin=1 : les cellules VIDES sont masquées -> set_bad (le gris) s'applique
+        plt.colorbar(h[3], ax=ax, label="nombre de comportements")
+        ax.set_facecolor("0.25")               # le fond de l'axe en gris foncé
+        ax.plot(b_amp, b_vmax, "*", color="cyan", markersize=16,
+                markeredgecolor="k")
+        ax.set_xlabel("Amplitude (°)"); ax.set_ylabel("vmax (°/s)")
+        ax.set_title(f"Densité amplitude × vmax ({len(valides)} points)")
+
+    # les MÊMES étendues x/y pour les 2 panneaux (la demande Daniel 30 nov) :
+    # la comparaison directe scatter <-> densité sans changement d'échelle
+    if len(axes) > 1:
+        x0 = min(amps.min(), axes[0].get_xlim()[0]); x1 = max(amps.max(), axes[0].get_xlim()[1])
+        y0 = min(vms.min(), axes[0].get_ylim()[0]); y1 = max(vms.max(), axes[0].get_ylim()[1])
+        mx = (x1 - x0) * 0.04; my = (y1 - y0) * 0.04
+        for ax in axes:
+            ax.set_xlim(x0 - mx, x1 + mx)
+            ax.set_ylim(y0 - my, y1 + my)
+
+    fig.tight_layout(rect=[0, 0, 1, 0.94])
+    if out_png:
+        os.makedirs(os.path.dirname(os.path.abspath(out_png)), exist_ok=True)
+        fig.savefig(out_png, dpi=110)
+        print("PNG:", out_png)
+    plt.close(fig)                       # PAS de fenêtre matplotlib résiduelle
+    if afficher and os.name == "nt":
+        os.startfile(out_png)            # Photos de Windows
+    return out_png
+
+
+def _dialog_fichier():
+    """Le dialog de choix du result.json — SANS fenêtre Tk fantôme.
+
+    Sur Windows : le dialog natif via ctypes (comdlg32) — aucun Tk, donc
+    aucune petite fenêtre résiduelle (le bug constaté par Daniel, 30 nov).
+    Ailleurs : le dialog Tk avec une création/destroy propre.
+    """
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+        buf = ctypes.create_unicode_buffer(260)
+        ofn = wintypes.OPENFILENAMEW()
+        ofn.lStructSize = ctypes.sizeof(ofn)
+        ofn.hwndOwner = None
+        ofn.lpstrFilter = "JSON (*.json)\0*.json\0Tous les fichiers\0*.*\0"
+        ofn.lpstrFile = buf
+        ofn.nMaxFile = 260
+        ofn.lpstrTitle = "Choisir le fichier result.json du rGEP"
+        ofn.Flags = 0x00080000 | 0x00000800   # OFN_EXPLORER | OFN_FILEMUSTEXIST
+        if ctypes.windll.comdlg32.GetOpenFileNameW(ctypes.byref(ofn)):
+            return buf.value
+        return ""
+    # les autres plateformes : le dialog Tk propre (withdraw + update + destroy)
+    import tkinter as tk
+    from tkinter import filedialog
+    rac = tk.Tk(); rac.withdraw()
+    try:
+        rac.update_idletasks()
+        res = filedialog.askopenfilename(
+            title="Choisir le fichier result.json du rGEP",
+            filetypes=[("JSON", "*.json")])
+    finally:
+        rac.destroy()
+    return res
+
+
+def main(json_result=None, out_png=None, mode="les2", err_thr=1.0,
+         ampl_min=20.0, titre_source="", afficher=True):
+    """Le point d'entrée : le dialog si json_result est absent, sinon direct."""
+    if json_result is None:
+        json_result = _dialog_fichier()
+        if not json_result:
+            print("aucun fichier choisi")
+            return
+    valides, _ = charge_famille(json_result, err_thr, ampl_min)
+    if out_png is None:
+        out_png = os.path.splitext(json_result)[0] + "_carte_comportements.png"
+    # CONVENTION 6.4 (Daniel 30 nov) : le titre porte le nom du RÉPERTOIRE
+    # du result (déduit du nom du fichier si conforme <rep>_result.json)
+    base = os.path.splitext(os.path.basename(json_result))[0]
+    if base.endswith("_result"):
+        titre_source = base[:-len("_result")]
+    else:
+        titre_source = os.path.basename(os.path.dirname(os.path.abspath(json_result))) or base
+    carte(valides, out_png=out_png, mode=mode,
+          titre_source=titre_source, afficher=afficher)
+    return out_png
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(
+        description="La carte des comportements d'un rGEP (paramétrable)")
+    ap.add_argument("--json", required=True,
+                    help="le fichier result.json du rGEP")
+    ap.add_argument("--out", default=None,
+                    help="le PNG de sortie (défaut: <json>_carte_comportements.png)")
+    ap.add_argument("--mode", default="les2", choices=["scatter", "densite", "les2"],
+                    help="scatter / densite (hist2d) / les2 (défaut)")
+    ap.add_argument("--err-thr", type=float, default=1.0,
+                    help="le seuil de validité (défaut 1.0)")
+    ap.add_argument("--ampl-min", type=float, default=20.0,
+                    help="l'amplitude minimale (défaut 20° — exclut les morts)")
+    ap.add_argument("--afficher", action="store_true",
+                    help="ouvrir le PNG après la création (Windows)")
+    a = ap.parse_args()
+    main(json_result=a.json, out_png=a.out, mode=a.mode,
+         err_thr=a.err_thr, ampl_min=a.ampl_min, afficher=a.afficher)

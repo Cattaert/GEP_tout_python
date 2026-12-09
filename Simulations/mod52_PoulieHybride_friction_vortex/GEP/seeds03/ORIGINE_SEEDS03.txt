@@ -1,0 +1,14 @@
+ORIGINE DE LA GRAINE — seeds03 (28 nov 2026)
+================================================
+x0_poulhyb_base16DC.json : la graine "base16DC" construite à la main par Daniel
+(le 24 nov) — la 10e et dernière des graines "10 mécanismes" (graines_10_mecanismes/).
+Tous les interneurones actifs (sauf les Renshaw) — Daniel a vérifié le 28 nov
+par les traces Vm : FlxIbInt +0,40 mV, ExtIbInt +0,33 mV (les Ib→IbInt g_max
+0,01 uS : high-gain/low-input), les MN ~15,5 mV.
+Comportement valide : ampl 93,3° / vmax 265,1°/s / durée 0,61 s / err 0,04.
+
+EMPLOI PRÉVU : le rGEP 500 ext avec les SPANS INDIVIDUELS issus de
+l'ANALYSE DE SENSIBILITÉ FINE (sensibilite_52params.json, le même jour) :
+le span par paramètre = delta_min/3 (les 4 ordres de grandeur de précision :
+3 params à 1e-4, 12 à 1e-3, 9 à 1e-2, 2 à 1e-1, 26 insensibles ±1 -> libres).
+Répertoire de sortie : rGEP_seeds03_spanSensAdapt1_err1_500ext

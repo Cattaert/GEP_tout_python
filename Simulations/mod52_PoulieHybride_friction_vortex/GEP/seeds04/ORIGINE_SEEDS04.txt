@@ -1,0 +1,14 @@
+ORIGINE DE LA GRAINE — seeds04 (30 nov 2026)
+================================================
+x0_poulhyb_base8DC.json : la graine du PLUS PETIT MOUVEMENT des 10 graines
+"10 mécanismes" (graines_10_mecanismes/) — 38,11° / 202,7°/s / 0,33 s / err 0,0467.
+C'est aussi la graine du BASSIN DOMINANT du rGEP 10 mécanismes (487/590 valides
+à 38,1°). base9DC-base13DC donnent le même comportement avec 2-4 params
+différents (des membres du même bassin).
+
+EMPLOI : la réplique du protocole base16DC (28-29 nov) — l'analyse de
+sensibilité fine (sensibilite_52params_base8.json) -> la table des spans
+(spans_individuels_sensibilite_base8.json, delta_min/3) ->
+rGEP_seeds04_spanSensAdapt1_err1_500ext (500 ext, --span-table).
+Différence avec base16DC : 12/52 paramètres changent d'étage de sensibilité
+(les mécanismes 38° vs 93° diffèrent).
