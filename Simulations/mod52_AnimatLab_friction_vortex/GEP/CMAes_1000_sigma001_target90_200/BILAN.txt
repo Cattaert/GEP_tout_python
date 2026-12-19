@@ -1,0 +1,56 @@
+BILAN — CMAes_1000_sigma001_target90_200 (18 déc 2026)
+================================================================
+LE 1er CMAes SUR LE NOUVEAU MODÈLE mod52_AnimatLab_friction_vortex
+(geom3d + verrou Vortex) — la demande Daniel 17 déc.
+
+CIBLE : amplitude 90°, vitesse max 200°/s
+  → implémentée par les NOUVELLES options de cmaes_python :
+    --angle2 90 (la cible angulaire du template, au lieu de 60°)
+    --endmvt2 5.45 (la fenêtre du mouvement cible : 90° en 0,45 s ≈ 200°/s)
+  (la vitesse se cible par la DURÉE du mouvement de référence — la métrique
+   n'a pas de cible de vitesse directe)
+
+X0 : la graine base13DC (parmi les 4 graines baseDC qui bougent sur ce
+  mécanisme : base12-15DC ; les 6 autres butent d'emblée). base13DC =
+  ok=True mais butée 130° sur geom3d (les graines poulie ne sont pas
+  transplantables).
+
+RÉGLAGES : 1000 runs, sigma 0.01, pop 12, 24 workers JIT, dt=200µs,
+  objectif CMA_err (mse_cible + coactP + otherP + slowMvtP),
+  cmaes_best_params.json supprimé avant le lancement.
+
+================================================================
+RÉSULTAT : 1008 simulations en 9,1 min (0,5 s/sim) [JIT]
+  best CMA_err = 42,0963 (stagnant depuis la gen 1)
+    mse_cible=42,0963 varmse=0,6803 coactP=0,000
+    amplitude=60,93° speed=90,7°/s durée=1,17 s ok=True
+  comportements err<1 : 7 (err<5 : 21)
+
+VALIDATION REJEU du best (la leçon du 7 déc) :
+  sim 127 ENREG 60,93° / REJOUÉ 64,08° (écart 3,2° sur un mouvement de
+  61° — cohérent avec la divergence FP numba cross-plateforme connue ;
+  le comportement général est le même).
+
+LECTURE :
+  - le best converge vers un mouvement de 60,9° à 90,7°/s — LOIN de la
+    cible 90°/200°/s (67 % de l'amplitude, 45 % de la vitesse) ;
+  - le CMA_err stagnant à 42,10 depuis la gen 1 : à σ=0,01 le voisinage
+    de base13DC ne contient pas de meilleure solution — la cible 90° à
+    200°/s (mouvement de 0,45 s) est hors de portée du voisinage ;
+  - 7 err<1 quand même : des comportements valides existent autour de
+    la graine (des amplitudes 11-61°, vitesses 18-97°/s).
+
+PROCHAINES PISTES (à discuter) :
+  1. un CMA à σ plus grand (0,05-0,1) depuis base13DC pour sortir du
+     voisinage ;
+  2. partir d'un des valides err<1 de CE run (les graines geom3d à créer) ;
+  3. un rGEP multi-graines sur ce modèle (les 4 graines qui bougent +
+     les 7 valides de ce run) comme pour le FV.
+
+CONVENTION 6.4 RÉVISÉE : result.json + result_family.csv,
+run_dir=CMAes_1000_sigma001_target90_200, model=mod52_AnimatLab_friction_vortex.
+
+FICHIERS :
+  result.json + result_family.csv
+  (pas de carte : le CMA ne produit pas de carte des comportements —
+   les 7 valides sont dans result_family.csv)

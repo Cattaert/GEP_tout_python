@@ -1,0 +1,9 @@
+ORIGINE DE LA GRAINE — seeds00 (18 déc 2026)
+================================================
+seeds00_valides_CMAes.json : les 7 comportements valides (err<1) du
+CMAes_1000_sigma001_target90_200 (le 1er CMA sur ce modèle :
+mod52_AnimatLab_friction_vortex, x0=base13DC, cible 90°/200°/s,
+sigma 0,01) — amplitudes 11,3-60,9°, vitesses 18-96°/s.
+
+EMPLOI : le rGEP de diversification de ce modèle : span=10, 500 ext ×
+500, dt=200µs, JIT (la demande Daniel 18 déc).
