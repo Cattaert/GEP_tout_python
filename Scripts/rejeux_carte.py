@@ -93,7 +93,8 @@ def choisir_sur_carte(json_result, err_thr=ERR_THR, ampl_min=AMPL_MIN,
 
     import tkinter as tk
     from tkinter import messagebox
-    from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+    from matplotlib.backends.backend_tkagg import (FigureCanvasTkAgg,
+                                                   NavigationToolbar2Tk)
 
     amps = np.array([r["bhv"]["amplitude"] for r in valides])
     vmax = np.array([r["bhv"]["max_speed"] for r in valides])
@@ -109,7 +110,7 @@ def choisir_sur_carte(json_result, err_thr=ERR_THR, ampl_min=AMPL_MIN,
     fig.patch.set_facecolor("0.25")          # le fond gris foncé (Daniel 1 déc)
     ax.set_facecolor("0.25")
     sc = ax.scatter(amps, vmax, c=errs, cmap="viridis_r", s=14,
-                    picker=5, zorder=2)      # le jaune = le mieux (err faible)
+                    zorder=2)                # le jaune = le mieux (err faible)
     if graine_bhv and graine_bhv.get("amplitude"):
         ax.scatter([graine_bhv["amplitude"]], [graine_bhv["max_speed"]],
                    marker="D", s=140, facecolors="none", edgecolors="w",
@@ -129,12 +130,47 @@ def choisir_sur_carte(json_result, err_thr=ERR_THR, ampl_min=AMPL_MIN,
     cb.ax.tick_params(colors="w")
     if graine_bhv:
         ax.legend(loc="lower right", facecolor="0.25", labelcolor="w")
-    titre = titre or os.path.basename(json_result)
-    ax.set_title(f"{titre}\nclic = sélectionner/désélectionner — "
-                 f"'c' = effacer", color="w", fontsize=10)
+    # le titre : run_dir/model du json (la convention 6.4 révisée — la
+    # demande Daniel 18 déc), fallback le nom du fichier
+    try:
+        _meta = json.load(open(json_result))
+        _rd, _mo = _meta.get("run_dir", ""), _meta.get("model", "")
+        titre = titre or (f"{_rd}/{_mo}" if _rd and _mo
+                          else (_rd or _mo or os.path.basename(json_result)))
+    except Exception:
+        titre = titre or os.path.basename(json_result)
+    ax.set_title(f"{titre}\nclic = sélectionner/désélectionner — 'c' = effacer — "
+                 f"toolbar = zoom/pan", color="w", fontsize=10)
 
-    canvas = FigureCanvasTkAgg(fig, master=root)
+    # le CANVAS redéfini : get_default_filename fournit le nom du zoom
+    # (le save_figure de la toolbar lit LE CANVAS, pas la toolbar — le fix
+    # du « image.png » de Daniel 18 déc)
+    class CanvasZoom(FigureCanvasTkAgg):
+        def get_default_filename(self):
+            xl0, xl1 = sorted(ax.get_xlim())
+            yl0, yl1 = sorted(ax.get_ylim())
+            def fmt(v):
+                return f"{v:.2f}".rstrip("0").rstrip(".")
+            return (f"zoom_bhv_ang{fmt(xl0)}-{fmt(xl1)}"
+                    f"_sp{fmt(yl0)}-{fmt(yl1)}.png")
+    canvas = CanvasZoom(fig, master=root)
     canvas.get_tk_widget().pack(side=tk.TOP, fill=tk.BOTH, expand=1)
+
+    # ---- la barre d'outils matplotlib (zoom rectangulaire, pan, home, save) ----
+    # le zoom : cliquer l'icône loupe puis TRACER UN RECTANGLE sur la région
+    # voulue ; le pan (flèches croisées) déplace la vue ; home revient à tout.
+    # La sélection par clic continue de marcher (le zoom se fait par clic-glisser).
+    # La SAUVEGARDE (disquette) est redéfinie (la demande Daniel 18 déc) :
+    # le PNG s'appelle zoom_bhv_ang<xl>-<xh>_sp<yl>-<yh> (les limites du zoom)
+    # et le dialog s'ouvre dans le répertoire du result.json (RUN_DIR).
+    class ToolbarZoom(NavigationToolbar2Tk):
+        """La toolbar dont la sauvegarde s'ouvre dans le répertoire du result."""
+        def save_figure(self, *args):
+            matplotlib.rcParams["savefig.directory"] = \
+                os.path.dirname(os.path.abspath(json_result))
+            return super().save_figure(*args)
+    toolbar = ToolbarZoom(canvas, root)
+    toolbar.update()
 
     sel = set()                                # les indices sélectionnés
     result = {"sim_nbs": None}
@@ -148,8 +184,44 @@ def choisir_sur_carte(json_result, err_thr=ERR_THR, ampl_min=AMPL_MIN,
                       color="w", fontsize=11)
         canvas.draw_idle()
 
-    def on_pick(event):
-        for i in event.ind:
+    # ---- la sélection par CLIC (robuste au zoom) ----
+    # Le pick_event natif était bloqué par la toolbar en mode zoom/pan (un clic
+    # après un zoom démarrait un nouveau rectangle au lieu de sélectionner).
+    # On gère la sélection nous-mêmes : un PRESS suivi d'un RELEASE au même
+    # endroit (distance < 4 px) = un clic de sélection ; un drag (zoom/pan) est
+    # ignoré. La recherche des points se fait en PIXELS D'AFFICHAGE (tolérance
+    # constante quelle que soit l'échelle du zoom).
+    pres = {"xy": None}
+
+    def on_press(event):
+        if event.inaxes is ax:
+            pres["xy"] = (event.x, event.y)
+        else:
+            pres["xy"] = None
+
+    def on_release(event):
+        if pres["xy"] is None or event.inaxes is not ax:
+            return
+        dx = event.x - pres["xy"][0]
+        dy = event.y - pres["xy"][1]
+        pres["xy"] = None
+        if (dx * dx + dy * dy) ** 0.5 > 4.0:
+            return                     # un drag (zoom/pan) — pas un clic
+        # les points à moins de TOL px du clic, en pixels d'affichage
+        TOL = 12.0
+        pts = ax.transData.transform(np.column_stack([amps, vmax]))
+        d2 = (pts[:, 0] - event.x) ** 2 + (pts[:, 1] - event.y) ** 2
+        proches = np.where(d2 <= TOL * TOL)[0]
+        if len(proches) == 0:
+            return
+        # le plus proche s'il est seul ; sinon tous ceux dans la tolérance
+        # (le plus proche d'abord, et seulement lui s'il est nettement plus proche)
+        ordre = proches[np.argsort(d2[proches])]
+        if len(ordre) == 1 or d2[ordre[1]] > 4 * d2[ordre[0]]:
+            choisis = [int(ordre[0])]
+        else:
+            choisis = [int(i) for i in ordre]
+        for i in choisis:
             if i in sel:
                 sel.discard(i)
             else:
@@ -168,15 +240,36 @@ def choisir_sur_carte(json_result, err_thr=ERR_THR, ampl_min=AMPL_MIN,
                     "Aucun comportement sélectionné.\nTerminer quand même ?"):
                 return
         result["sim_nbs"] = sorted(valides[i].get("sim_nb", i) for i in sel)
+        # la liste des sim_nb sélectionnés, sauvée dans RUN_DIR avec le MÊME
+        # nom que le zoom (la demande Daniel 18 déc : retrouver les
+        # correspondances) — un petit .txt lisible avec les bhv :
+        try:
+            base = os.path.splitext(canvas.get_default_filename())[0]
+            out_txt = os.path.join(os.path.dirname(os.path.abspath(json_result)),
+                                   base + ".txt")
+            with open(out_txt, "w", encoding="utf-8") as f:
+                f.write(f"# sélection sur carte — {base}\n")
+                f.write(f"# {len(result['sim_nbs'])} comportement(s)\n")
+                f.write("sim_nb\tamplitude\tvmax\terr\n")
+                for i in sorted(sel):
+                    b = valides[i]["bhv"]
+                    f.write(f"{valides[i].get('sim_nb', i)}\t"
+                            f"{b['amplitude']:.2f}\t{b['max_speed']:.1f}\t"
+                            f"{valides[i]['err']:.4f}\n")
+            print("liste des sélectionnés:", out_txt)
+        except Exception as exc:
+            print("la sauvegarde de la liste:", exc)
         root.destroy()
 
-    canvas.mpl_connect("pick_event", on_pick)
+    canvas.mpl_connect("button_press_event", on_press)
+    canvas.mpl_connect("button_release_event", on_release)
     canvas.mpl_connect("key_press_event", on_key)
 
     # ---- la barre de boutons ----
     fr = tk.Frame(root)
     fr.pack(side=tk.BOTTOM, fill=tk.X)
-    tk.Label(fr, text="clic gauche = choisir/déchoisir — 'c' = tout effacer",
+    tk.Label(fr, text="clic = choisir/déchoisir — 'c' = effacer — "
+                     "loupe + rectangle = zoom — flèches = pan — maison = tout",
              fg="gray40").pack(side=tk.LEFT, padx=10)
     tk.Button(fr, text="Terminer", command=valider, width=14,
               font=("Arial", 10, "bold")).pack(side=tk.RIGHT, padx=10, pady=4)

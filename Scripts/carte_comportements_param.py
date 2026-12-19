@@ -26,6 +26,11 @@ import numpy as np
 import matplotlib
 if os.name != "nt":                       # Windows: le backend interactif natif
     matplotlib.use("Agg")                 # Linux/serveur: le savefig seul
+
+# au-delà de ce nombre de graines, les losanges ne s'affichent plus par défaut
+# (en repartant d'un rGEP précédent, les « graines » recouvrent les points,
+# Daniel 18 déc)
+GRAINES_SEUIL = 20
 import matplotlib.pyplot as plt
 
 
@@ -54,14 +59,32 @@ def charge_famille(json_result, err_thr=1.0, ampl_min=20.0):
             if r.get("params") and _kp(r["params"]) == ks:
                 graine_bhv = r["bhv"]
                 break
-    return valides, graine_bhv
+    # les graines d'un rGEP multi : les runs évalués EN PREMIER (les seeds sont
+    # toujours évalués avant les extensions — le log « seeds évalués: N/N »).
+    # Le json du rGEP ne stocke pas N : on le déduit du champ seeds_nb s'il
+    # existe (rgep_python le stocke désormais), sinon on ne marque que la
+    # graine d'origine d["seed"].
+    graines_bhv = None
+    seeds_nb = d.get("seeds_nb")
+    if seeds_nb and isinstance(seeds_nb, int) and seeds_nb > 1:
+        gr = [r.get("bhv") for r in runs[:seeds_nb]
+              if r.get("bhv", {}).get("amplitude") is not None]
+        if len(gr) > 1:
+            graines_bhv = gr
+    return valides, graine_bhv, graines_bhv
 
 
 def carte(valides, out_png=None, mode="les2", titre_source="", afficher=False,
-          graine_bhv=None):
+          graine_bhv=None, graines_bhv=None, afficher_graines=None):
     """La carte: scatter (la couleur = err) et/ou densité (hist2d).
-    graine_bhv : le bhv de la graine d'origine -> le losange orange (le retour
-    des anciennes versions, la demande Daniel 1er déc)."""
+    graine_bhv : le bhv de LA graine d'origine -> le losange orange (le retour
+    des anciennes versions, la demande Daniel 1er déc).
+    graines_bhv : une LISTE de bhv (les graines d'un rGEP multi-graines) ->
+    un losange orange par graine (la demande Daniel 17 déc).
+    afficher_graines : forcer l'affichage (True) ou le masquage (False) des
+    losanges ; None (défaut) = automatique — masqués quand ils sont nombreux
+    (> GRAINES_SEUIL : en repartant d'un rGEP précédent, les « graines »
+    recouvrent les points, Daniel 18 déc)."""
     if not valides:
         print("AUCUN comportement valide à cartographier.")
         return None
@@ -99,7 +122,22 @@ def carte(valides, out_png=None, mode="les2", titre_source="", afficher=False,
         plt.colorbar(sc, ax=ax, label="err (le jaune = le mieux)")
         ax.plot(b_amp, b_vmax, "*", color="blue", markersize=16,
                 markeredgecolor="k", label=f"best err={best['err']:.4f}")
-        if graine_bhv:
+        afficher_les = (afficher_graines if afficher_graines is not None
+                        else len(graines_bhv or []) <= GRAINES_SEUIL)
+        if graines_bhv and afficher_les:
+            # LES LOSANGES des graines d'origine (rGEP multi-graines,
+            # la demande Daniel 17 déc) : un losange orange par graine —
+            # masqués quand ils sont nombreux (la reprise d'un rGEP précédent,
+            # Daniel 18 déc : ils recouvrent les points)
+            for gb in graines_bhv:
+                if gb and gb.get("amplitude") is not None:
+                    ax.plot(gb["amplitude"], gb["max_speed"], "D",
+                            color="orange", markersize=9,
+                            markeredgecolor="k")
+            ax.plot([], [], "D", color="orange", markersize=9,
+                    markeredgecolor="k",
+                    label=f"les graines ({len(graines_bhv)})")
+        elif graine_bhv and afficher_graines is not False:
             # LE LOSANGE d'origine (les anciennes versions): la graine du rGEP
             ax.plot(graine_bhv["amplitude"], graine_bhv["max_speed"], "D",
                     color="orange", markersize=9, markeredgecolor="k",
@@ -125,9 +163,8 @@ def carte(valides, out_png=None, mode="les2", titre_source="", afficher=False,
         ax.set_facecolor("0.25")               # le fond de l'axe en gris foncé
         ax.plot(b_amp, b_vmax, "*", color="cyan", markersize=16,
                 markeredgecolor="k")
-        if graine_bhv:
-            ax.plot(graine_bhv["amplitude"], graine_bhv["max_speed"], "D",
-                    color="orange", markersize=9, markeredgecolor="k")
+        # les losanges des graines ne sont PAS reportés sur la densité
+        # (Daniel 17 déc : inutile, la densité se lit seule)
         ax.set_xlabel("Amplitude (°)"); ax.set_ylabel("vmax (°/s)")
         ax.set_title(f"Densité amplitude × vmax ({len(valides)} points)")
 
@@ -189,25 +226,38 @@ def _dialog_fichier():
 
 
 def main(json_result=None, out_png=None, mode="les2", err_thr=1.0,
-         ampl_min=20.0, titre_source="", afficher=True):
+         ampl_min=20.0, titre_source="", afficher=True, afficher_graines=None):
     """Le point d'entrée : le dialog si json_result est absent, sinon direct."""
     if json_result is None:
         json_result = _dialog_fichier()
         if not json_result:
             print("aucun fichier choisi")
             return
-    valides, graine_bhv = charge_famille(json_result, err_thr, ampl_min)
+    valides, graine_bhv, graines_bhv = charge_famille(json_result, err_thr, ampl_min)
     if out_png is None:
         out_png = os.path.splitext(json_result)[0] + "_carte_comportements.png"
-    # CONVENTION 6.4 (Daniel 30 nov) : le titre porte le nom du RÉPERTOIRE
-    # du result (déduit du nom du fichier si conforme <rep>_result.json)
-    base = os.path.splitext(os.path.basename(json_result))[0]
-    if base.endswith("_result"):
-        titre_source = base[:-len("_result")]
-    else:
-        titre_source = os.path.basename(os.path.dirname(os.path.abspath(json_result))) or base
+    # CONVENTION 6.4 RÉVISÉE (Daniel 15 déc) : le fichier s'appelle
+    # result.json et porte le champ run_dir (+ model) — le titre lit ces
+    # champs au format « run_dir/model » (l'ordre Daniel 17 déc) ;
+    # fallback : le nom du répertoire parent, puis le nom du fichier.
+    titre = ""
+    try:
+        d = json.load(open(json_result))
+        run_dir = d.get("run_dir", "")
+        model = d.get("model", "")
+        if run_dir and model:
+            titre = f"{run_dir}/{model}"
+        elif run_dir:
+            titre = run_dir
+        elif model:
+            titre = model
+    except Exception:
+        pass
+    if not titre:
+        titre = os.path.basename(os.path.dirname(os.path.abspath(json_result)))
     carte(valides, out_png=out_png, mode=mode,
-          titre_source=titre_source, afficher=afficher, graine_bhv=graine_bhv)
+          titre_source=titre, afficher=afficher, graine_bhv=graine_bhv,
+          graines_bhv=graines_bhv, afficher_graines=afficher_graines)
     return out_png
 
 
@@ -227,5 +277,7 @@ if __name__ == "__main__":
     ap.add_argument("--afficher", action="store_true",
                     help="ouvrir le PNG après la création (Windows)")
     a = ap.parse_args()
+    ag = {"oui": True, "non": False, "auto": None}[a.graines]
     main(json_result=a.json, out_png=a.out, mode=a.mode,
-         err_thr=a.err_thr, ampl_min=a.ampl_min, afficher=a.afficher)
+         err_thr=a.err_thr, ampl_min=a.ampl_min, afficher=a.afficher,
+         afficher_graines=ag)

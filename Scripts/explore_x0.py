@@ -444,8 +444,23 @@ class Explorateur:
         self._status("x0 original restauré")
 
     def sauver_x0(self):
+        # le répertoire PROPOSÉ = le répertoire GEP du modèle courant
+        # (<racine>/Simulations/<modele>/GEP) — la demande Daniel 18 déc :
+        # les x0 fabriqués vivent à côté des résultats du modèle ;
+        gep_dir = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(self.model_path))),
+            "GEP")
+        os.makedirs(gep_dir, exist_ok=True)
+        # le nom : x0_explore_<n>.json avec incrément (jamais d'écrasement —
+        # le nom court, la demande Daniel 18 déc : éviter les chemins trop longs)
+        n, base = 1, "x0_explore"
+        chemin = os.path.join(gep_dir, f"{base}_{n}.json")
+        while os.path.exists(chemin):
+            n += 1
+            chemin = os.path.join(gep_dir, f"{base}_{n}.json")
         chemin = filedialog.asksaveasfilename(
-            initialdir=os.path.dirname(self.x0_path) or self.outdir,
+            initialdir=gep_dir,
+            initialfile=os.path.basename(chemin),
             defaultextension=".json", filetypes=[("JSON", "*.json")],
             title="Sauver le x0 courant")
         if not chemin:

@@ -557,19 +557,30 @@ def main():
             bins[k] = bins.get(k, 0) + 1
         print("distribution:", dict(sorted(bins.items())))
     with open(args.out, "w") as f:
+        # model = le nom du modèle, déduit du chemin du V0 :
+        # <racine>/Simulations/<modele>/json/V0.json
+        _sim = os.path.dirname(os.path.dirname(os.path.abspath(MODEL_PATH)))
+        _modele = os.path.basename(_sim)
         json.dump({"all_runs": family, "total_sims": sim_nb,
                    "duration_s": time.time() - t0, "seed": x_seed,
+                   "run_dir": os.path.basename(os.path.dirname(
+                       os.path.abspath(args.out))),
+                   "seeds_nb": len(seeds),
+                   "model": _modele,
+                   "model_path": os.path.abspath(MODEL_PATH),
                    "convention": "err = varmse + coactP + otherP ; valide si err<%g" % args.err_thr},
                   f, indent=1)
-    # CONVENTION 6.4 (Daniel 30 nov) : les fichiers result portent le NOM DU
-    # RÉPERTOIRE de sortie — <rep>_result.json + <rep>_result.csv — copiés
-    # depuis args.out si son nom diffère déjà.
+    # CONVENTION 6.4 RÉVISÉE (Daniel 15 déc — le problème longpaths de Windows) :
+    # les fichiers s'appellent simplement **result.json** et **result.csv**
+    # (le nom du répertoire n'est plus répété dans le fichier) ; le json porte
+    # le champ **run_dir** (le nom du répertoire de sortie) et **model** (le
+    # nom du modèle, déduit du chemin du V0) pour titrer les figures.
     try:
         rep = os.path.basename(os.path.dirname(os.path.abspath(args.out)))
         out_json = os.path.join(os.path.dirname(os.path.abspath(args.out)),
-                                rep + "_result.json")
+                                "result.json")
         out_csv = os.path.join(os.path.dirname(os.path.abspath(args.out)),
-                               rep + "_result.csv")
+                               "result.csv")
         if os.path.abspath(args.out) != os.path.abspath(out_json):
             import shutil
             shutil.copyfile(args.out, out_json)

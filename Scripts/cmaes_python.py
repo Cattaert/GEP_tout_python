@@ -37,6 +37,8 @@ SIM = os.path.join(HERE, "..", "Simulations")
 DEFAULT_MODEL = os.path.join(SIM, "mod52par_with_Ia_Ib", "json", "V0.json")
 MODEL_PATH = DEFAULT_MODEL      # fixé par main() (--model), lu par les workers
 RATE_OVERRIDE = None            # fixé par main() (--rate)
+ANGLE2_OVERRIDE = None          # fixé par main() (--angle2, la cible angulaire)
+ENDMVT2_OVERRIDE = None         # fixé par main() (--endmvt2, la fin du mvt cible)
 
 MAX_STIM = 40.0
 MAX_G = 10.0
@@ -94,6 +96,14 @@ def evaluate_worker(args):
     # rate surchargeable (Daniel 13 nov: 1000 Hz = precision ms des durees)
     if RATE_OVERRIDE is not None:
         optSet["rate"] = float(RATE_OVERRIDE)
+    # la cible angulaire surchargeable (--angle2, la demande Daniel 17 déc :
+    # une cible d'amplitude quelconque, ex. 90° au lieu de 60°)
+    if ANGLE2_OVERRIDE is not None:
+        optSet["angle2"] = float(ANGLE2_OVERRIDE)
+    # la fenêtre du mouvement cible (--endmvt2 : la vitesse cible via la durée,
+    # ex. endMvt2=5.45 pour 90° en 0,45 s ≈ 200°/s)
+    if ENDMVT2_OVERRIDE is not None:
+        optSet["endMvt2"] = float(ENDMVT2_OVERRIDE)
     optSet["xCoactPenality1"] = coactP_weight
     optSet["xCoactPenality2"] = coactP_weight
     try:
@@ -249,6 +259,13 @@ def main():
                          "revalider les graines candidates avec le backend "
                          "de référence)")
     ap.add_argument("--seed", type=int, default=0, help="graine CMA-ES")
+    ap.add_argument("--angle2", type=float, default=None,
+                    help="la cible angulaire du template CMA (défaut 60° ; "
+                         "ex. 90 pour une cible 90°)")
+    ap.add_argument("--endmvt2", type=float, default=None,
+                    help="la fin du mouvement cible (endMvt2, défaut 6.49 s) — "
+                         "serre la fenêtre pour viser une vitesse (ex. 5.45 "
+                         "pour ~200°/s sur 90°)")
     ap.add_argument("--rate", type=float, default=None,
                     help="rate de la metrique Hz (defaut 100 = chart "
                          "AnimatLab; 1000 = precision ms des durees)")
@@ -260,6 +277,9 @@ def main():
     global MODEL_PATH, RATE_OVERRIDE
     MODEL_PATH = args.model            # lu par les workers du Pool
     RATE_OVERRIDE = args.rate          # lu par les workers du Pool
+    global ANGLE2_OVERRIDE, ENDMVT2_OVERRIDE
+    ANGLE2_OVERRIDE = getattr(args, "angle2", None)  # la cible angulaire (90°)
+    ENDMVT2_OVERRIDE = getattr(args, "endmvt2", None)  # la fin du mvt cible
     backend = gpb.PyBackend(args.model)
     names = list(backend.get_adjustable_params())   # ajustables marqués dans le json
     stim_go = [n for n in names if n.endswith("_St2.CurrentOn")]
@@ -359,6 +379,8 @@ def main():
     # json: structure all_runs (identique rGEP/station) + best
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w") as f:
+        # model = le nom du modèle, déduit du chemin du V0 :
+        _sim = os.path.dirname(os.path.dirname(os.path.abspath(MODEL_PATH)))
         json.dump({"all_runs": opt.all_runs,
                    "best": {k: v for k, v in opt.best.items() if k != "x"},
                    "param_names": names,
@@ -366,21 +388,36 @@ def main():
                    "total_sims": opt.sim_nb, "duration_s": dt,
                    "sigma": args.sigma, "popsize": args.pop,
                    "jit": args.jit, "seed": args.seed,
+                   "run_dir": os.path.basename(os.path.dirname(
+                       os.path.abspath(args.out))),
+                   "model": os.path.basename(_sim),
+                   "model_path": os.path.abspath(MODEL_PATH),
                    "x0_source": args.x0 or "defaults_V0"}, f, indent=1)
     print("résultat:", args.out)
 
-    # CONVENTION 6.4 (Daniel 30 nov) : les fichiers result portent le NOM DU
-    # RÉPERTOIRE de sortie — <rep>_result.json + <rep>_result.csv
+    # CONVENTION 6.4 RÉVISÉE (Daniel 15 déc) : result.json simplement (le json
+    # porte run_dir + model pour titrer les figures)
     try:
-        rep = os.path.basename(os.path.dirname(os.path.abspath(args.out)))
         out_json = os.path.join(os.path.dirname(os.path.abspath(args.out)),
-                                rep + "_result.json")
+                                "result.json")
         if os.path.abspath(args.out) != os.path.abspath(out_json):
             import shutil
             shutil.copyfile(args.out, out_json)
             print("RESULT JSON (convention 6.4):", out_json)
     except Exception as e:
         print("la convention 6.4: échec de la copie:", e)
+
+    # le x0 utilisé est COPIÉ dans le répertoire du résultat (la demande
+    # Daniel 18 déc : le x0 d'un CMAes vit à côté de son résultat)
+    try:
+        if args.x0 and os.path.exists(args.x0):
+            import shutil
+            out_x0 = os.path.join(os.path.dirname(os.path.abspath(args.out)),
+                                  "x0_utilise.json")
+            shutil.copyfile(args.x0, out_x0)
+            print("X0 COPIÉ:", out_x0)
+    except Exception as e:
+        print("la copie du x0:", e)
 
     # csv famille (même structure que le rGEP et la station)
     import csv as _csv
