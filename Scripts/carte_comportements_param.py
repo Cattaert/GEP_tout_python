@@ -13,7 +13,7 @@ Usage Spyder :
 
 Usage console :
   python carte_comportements.py --json "...result.json" [--out "...png"]
-        [--mode scatter|densite|les2] [--err-thr 1.0] [--ampl-min 20]
+        [--mode scatter|densite|les2] [--err-thr 1.0] [--ampl-min 10]
 
 La carte : amplitude × vmax, la couleur = la durée (scatter) ou la densité
 (hist2d pour les familles denses qui s'empilent), + la meilleure graine
@@ -34,7 +34,7 @@ GRAINES_SEUIL = 20
 import matplotlib.pyplot as plt
 
 
-def charge_famille(json_result, err_thr=1.0, ampl_min=20.0):
+def charge_famille(json_result, err_thr=1.0, ampl_min=10.0):
     """Charger le result.json et retourner (les valides, la graine bhv ou None).
 
     La graine : le dict d["seed"] (les params) est cherché parmi les runs
@@ -157,9 +157,14 @@ def carte(valides, out_png=None, mode="les2", titre_source="", afficher=False,
         # couleurs de hot restent visibles sur le gris
         _cmap = matplotlib.colormaps["hot"].copy()
         _cmap.set_bad(color="0.25")            # les cellules vides = gris clair
-        h = ax.hist2d(amps, vms, bins=[30, 30], cmap=_cmap, cmin=1)
-        # cmin=1 : les cellules VIDES sont masquées -> set_bad (le gris) s'applique
-        plt.colorbar(h[3], ax=ax, label="nombre de comportements")
+        # l'échelle LIMITÉE 1-500 (Daniel 19 déc : quelques cellules dépassent
+        # 5000 et écrasent tout le reste) + les cellules > 500 en BLANC
+        _cmap.set_over(color="white")
+        h = ax.hist2d(amps, vms, bins=[30, 30], cmap=_cmap, cmin=1,
+                      vmin=1, vmax=500)
+
+        cb = plt.colorbar(h[3], ax=ax, label="nombre de comportements")
+        cb.extendrect = True
         ax.set_facecolor("0.25")               # le fond de l'axe en gris foncé
         ax.plot(b_amp, b_vmax, "*", color="cyan", markersize=16,
                 markeredgecolor="k")
@@ -226,7 +231,7 @@ def _dialog_fichier():
 
 
 def main(json_result=None, out_png=None, mode="les2", err_thr=1.0,
-         ampl_min=20.0, titre_source="", afficher=True, afficher_graines=None):
+         ampl_min=10.0, titre_source="", afficher=True, afficher_graines=None):
     """Le point d'entrée : le dialog si json_result est absent, sinon direct."""
     if json_result is None:
         json_result = _dialog_fichier()
@@ -272,7 +277,7 @@ if __name__ == "__main__":
                     help="scatter / densite (hist2d) / les2 (défaut)")
     ap.add_argument("--err-thr", type=float, default=1.0,
                     help="le seuil de validité (défaut 1.0)")
-    ap.add_argument("--ampl-min", type=float, default=20.0,
+    ap.add_argument("--ampl-min", type=float, default=10.0,
                     help="l'amplitude minimale (défaut 20° — exclut les morts)")
     ap.add_argument("--afficher", action="store_true",
                     help="ouvrir le PNG après la création (Windows)")
