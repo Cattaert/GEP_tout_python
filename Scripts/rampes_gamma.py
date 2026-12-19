@@ -428,6 +428,16 @@ def main():
         ia = traj['ia']['FlxSpindle']
         print(f"  Ia Flx pendant rampe: min={ia[m_flex].min():.3f} "
               f"max={ia[m_flex].max():.3f} pps", flush=True)
+        ia_ext = traj['ia']['ExtSpindle']
+        vm_ext = traj['vm_all']['ExtIa']
+        ib_ext = traj['ib']['Ext']
+        t_after = t >= args.t_start + args.amplitude / args.vitesse + 0.3
+        print(f"  Ia Ext pendant rampe: min={ia_ext[m_flex].min():.3f} "
+              f"max={ia_ext[m_flex].max():.3f} pps | fin (plateau): "
+              f"{ia_ext[t_after].mean():.3f} pps | Vm ExtIa: "
+              f"min={vm_ext[m_flex].min():.1f} max={vm_ext[m_flex].max():.1f} "
+              f"fin={vm_ext[t_after].mean():.1f} mV | Ib Ext max pendant rampe: "
+              f"{ib_ext[m_flex].max():.3f} pps", flush=True)
 
 
 if __name__ == "__main__":

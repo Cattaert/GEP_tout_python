@@ -262,62 +262,6 @@ def main():
               open(args.out, "w"), indent=1)
     print("sauvegardé:", args.out)
 
-    # ---- 6) PAQUET COUPLÉ à 5 éléments (remarques Daniel 22 oct) ----
-    # Le mécanisme [FlxGammaStat↑ + FlxPn hyperpolarisé] ne contrôle FlxAlpha
-    # VIA LE Pn que si la voie directe FlxIa->FlxAlpha est négligeable OU si
-    # FlxAlpha est maintenu hyperpolarisé (les deux réglés dans le SET).
-    # On pilote donc ENSEMBLE, par pas croissants :
-    #   FlxGammaStat.I_set ↑        (charger le spindle Flx, H3)
-    #   FlxPn.I_set ↓               (hyperpolariser FlxPn en SET, H3)
-    #   FlxPn_St2.CurrentOn ↑       (GO plus excitateur, écart de libération)
-    #   FlxIa_FlxAlpha.g_max ↓      (voie directe négligeable, H3)
-    #   FlxAlpha.I_set ↓            (maintenir FlxAlpha hyperpolarisé, H3)
-    # Tous du même pas, en ne gardant que les paquets qui gardent le réseau
-    # vivant ET améliorent err. Chaque palier est testé puis on continue.
-    print("\n=== 6) paquet couplé 5 éléments (contrôle via le Pn exclusivement) ===")
-    pkg_p, pkg_r = best_coupled_p, best_coupled_r
-    best_pkg_p, best_pkg_r = pkg_p, pkg_r
-    directions = {  # (param, sens)
-        "FlxGammaStat.I_set": +1,
-        "FlxPn.I_set": -1,
-        "FlxPn_St2.CurrentOn": +1,
-        "FlxIa_FlxAlpha.g_max": -1,
-        "FlxAlpha.I_set": -1,
-    }
-    for step in range(1, 11):
-        pk = copy.deepcopy(pkg_p)
-        for k, s in directions.items():
-            pk[k] = pk.get(k, 0.0) + s * 1.0
-        rk = evaluate_worker((pk, 5.0, 10.0, 100.0, 60.0))
-        vivant = rk["bhv"]["amplitude"] > 10.0
-        tag = ""
-        if vivant and rk["err"] < best_pkg_r["err"]:
-            best_pkg_p, best_pkg_r = pk, rk
-            tag = "  <-- gardé"
-        pkg_p = pk
-        print(f"  paquet {step} (γstat↑ PnSET↓ PnGO↑ Ia→α↓ αSET↓): "
-              f"err={rk['err']:.2f} ampl={rk['bhv']['amplitude']:.0f}° "
-              f"varmse={rk.get('varmse'):.2f}{tag}", flush=True)
-        if not vivant:
-            print("    -> réseau mort: arrêt au dernier bon")
-            break
-
-    print("\n=== 7) diagnostic final du meilleur paquet ===")
-    trajP = simulate(best_pkg_p)
-    sigP = diagnose(trajP)
-    resume_diag(sigP)
-    print(f"\nBILAN FINAL: départ err={entry['err']:.3f} (varmse "
-          f"{entry['varmse']:.3f}, coactP {entry['coactP']:.3f}) -> "
-          f"paquet err={best_pkg_r['err']:.4f} (varmse "
-          f"{best_pkg_r.get('varmse'):.4f}, coactP {best_pkg_r['coactP']:.3f}, "
-          f"ampl={best_pkg_r['bhv']['amplitude']:.1f}°)")
-    json.dump({"start_idx": idx, "start_err": entry["err"],
-               "meilleur_err": best_pkg_r["err"],
-               "params": best_pkg_p, "diagnostic_initial": sig0,
-               "diagnostic_final": sigP},
-              open(args.out, "w"), indent=1)
-    print("sauvegardé:", args.out)
-
 
 if __name__ == "__main__":
     main()

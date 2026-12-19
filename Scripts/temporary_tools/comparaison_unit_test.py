@@ -13,11 +13,8 @@ Sortie: PNG superposé (Ia Ext des deux implémentations, + Bag1/Bag2+Chain)
 + écarts numériques.
 """
 import sys, os, json, math, copy
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_SCRIPTS = os.path.normpath(os.path.join(_HERE, '..'))
-sys.path.insert(0, _SCRIPTS)          # gep_backend, cmaes_python... vivent dans Scripts/
-os.chdir(_SCRIPTS)                    # chemins ../Simulations/... résolus comme depuis Scripts/
-_RACINE = os.path.normpath(os.path.join(_HERE, '..', '..'))  # racine dépôt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -36,10 +33,8 @@ T_MOVE = 0.020            # 20 ms
 G_DYN, G_STAT = 60.0, 30.0
 
 # --- A) implémentation du test unitaire ---
-# composantes Mileusnic: ../MyProj/slr_components relatif au script
-# (le script vit dans Scripts/temporary_tools, MyProj est dans Scripts/)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                '..', 'MyProj', 'slr_components'))
+                                'MyProj', 'slr_components'))
 from components import MileusnicSpindle, MileusnicIntrafusal
 
 def make_spindle_test(g_dyn, g_stat, f2a_chain=90.0):
@@ -164,16 +159,6 @@ ax.set_xlabel('temps (s)')
 ax.legend(); ax.grid(alpha=.3)
 
 fig.tight_layout()
-# sortie ABSOLUE depuis la racine du dépôt (2 niveaux au-dessus de temporary_tools)
-# incrément automatique: comparaison_unit_test_1.png, _2.png... si exists
-_BASE = os.path.normpath(os.path.join(
-    _RACINE, 'Simulations', 'mod52par_with_Ia_Ib', 'GEP',
-    'CMAes_graine305', 'comparaison_unit_test'))
-OUT = _BASE + '.png'
-_n = 1
-while os.path.exists(OUT):
-    OUT = f"{_BASE}_{_n}.png"
-    _n += 1
-os.makedirs(os.path.dirname(OUT), exist_ok=True)
+OUT = '../Simulations/mod52par_with_Ia_Ib/GEP/CMAes_graine305/comparaison_unit_test.png'
 fig.savefig(OUT, dpi=110)
 print("PNG:", OUT)
